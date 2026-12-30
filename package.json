@@ -1,0 +1,24 @@
+{
+  "name": "gaami-design-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node run.cjs dev",
+    "build": "node run.cjs build",
+    "start": "node run.cjs start",
+    "dev:next": "next dev",
+    "check:rendered": "node scripts/check-rendered.cjs",
+    "check:http": "node scripts/check-http.cjs"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

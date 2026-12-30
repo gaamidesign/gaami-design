@@ -1,0 +1,100 @@
+
+/* Shared motion across studio, service, portfolio and enquiry pages. */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1);--motion-duration:1s}
+.pageEnter{animation:pageFade .55s ease both}
+@keyframes pageFade{from{opacity:.35}to{opacity:1}}
+.motionPending{opacity:0;transform:translate3d(0,42px,0);transition:opacity var(--motion-duration) var(--motion-ease),transform var(--motion-duration) var(--motion-ease)}
+.motionIn{opacity:1;transform:none;transition:opacity var(--motion-duration) var(--motion-ease),transform var(--motion-duration) var(--motion-ease)}
+.motionIn .serviceCard,.motionIn .whyGrid>div,.motionIn .referenceCard,.motionIn .stepNav>button{animation:cardArrive .85s var(--motion-ease) both}
+.motionIn .serviceCard:nth-child(2),.motionIn .whyGrid>div:nth-child(2),.motionIn .referenceCard:nth-child(2),.motionIn .stepNav>button:nth-child(2){animation-delay:.08s}
+.motionIn .serviceCard:nth-child(3),.motionIn .whyGrid>div:nth-child(3),.motionIn .referenceCard:nth-child(3),.motionIn .stepNav>button:nth-child(3){animation-delay:.16s}
+.motionIn .serviceCard:nth-child(4),.motionIn .whyGrid>div:nth-child(4),.motionIn .stepNav>button:nth-child(4){animation-delay:.22s}
+.motionIn .serviceCard:nth-child(5),.motionIn .whyGrid>div:nth-child(5),.motionIn .stepNav>button:nth-child(5){animation-delay:.28s}
+.motionIn .serviceCard:nth-child(6),.motionIn .whyGrid>div:nth-child(6){animation-delay:.34s}
+@keyframes cardArrive{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.cinematicHero .heroSlides{transform:scale(calc(1 + var(--scroll-zoom,0)));transform-origin:center center}
+.heroSlide{transition:opacity 1.5s var(--motion-ease)}
+.heroSlide img{transform:scale(1.025);transition:transform 9s linear}
+.heroSlide.current img{transform:scale(1.16)}
+.heroInner{animation:none}
+.heroInner>.heroKicker,.heroInner>h1,.heroInner>p,.heroInner>.actions{animation:heroTextIn 1s var(--motion-ease) both}
+.heroInner>h1{animation-delay:.12s}.heroInner>p{animation-delay:.23s}.heroInner>.actions{animation-delay:.34s}
+@keyframes heroTextIn{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.serviceCard .cardImage{overflow:hidden;transform:none!important;transition:none}
+.serviceCard .cardImage:before{content:'';position:absolute;inset:0;background:inherit;transform:scale(1);transition:transform 1.25s var(--motion-ease)}
+.serviceCard .cardImage span{z-index:1}
+.aboutPhoto,.materialPhoto,.galleryHero,.subpage .photo{position:relative;overflow:hidden;isolation:isolate}
+.aboutPhoto:before,.materialPhoto:before,.galleryHero:after,.subpage .photo:before{content:'';position:absolute;inset:0;background:inherit;transform:scale(1);transition:transform 1.4s var(--motion-ease);pointer-events:none;z-index:-1}
+.aboutPhoto span{z-index:2}
+.galleryHero:before{z-index:1}.galleryHero>div{position:relative;z-index:2}
+.galleryHero:after{z-index:-1}
+.referenceImage img,.inspirationThumb img{transition:transform 1.2s var(--motion-ease)}
+.referenceCard:hover img,.inspirationCard:hover img{transform:scale(1.1)}
+.heroPrimary,.heroSecondary,.navcta,.btn,.textlink,.slideArrow,.arrows button,.stepNav button{transition:background .3s ease,color .3s ease,transform .45s var(--motion-ease),border-color .3s ease}
+.heroPrimary:hover,.heroSecondary:hover,.navcta:hover,.btn:hover{transform:translateY(-3px)}
+.textlink:hover{transform:translateX(4px)}
+.projectPhoto{display:block;width:100%;max-height:65vh;object-fit:cover;transition:transform 1s var(--motion-ease)}
+@media(hover:hover) and (pointer:fine){
+ .serviceCard:hover .cardImage:before,.serviceCard:focus-visible .cardImage:before{transform:scale(1.12)}
+ .aboutPhoto:hover:before,.materialPhoto:hover:before,.galleryHero:hover:after,.subpage .photo:hover:before{transform:scale(1.1)}
+ .referenceCard:hover img,.inspirationCard:hover img{transform:scale(1.1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .pageEnter,.heroInner>.heroKicker,.heroInner>h1,.heroInner>p,.heroInner>.actions,.motionIn .serviceCard,.motionIn .whyGrid>div,.motionIn .referenceCard,.motionIn .stepNav>button{animation:none!important}
+ .motionPending,.motionIn{opacity:1!important;transform:none!important;transition:none!important}
+ .cinematicHero .heroSlides,.heroSlide img,.heroSlide.current img{transform:none!important}
+ .heroSlide,.serviceCard .cardImage:before,.aboutPhoto:before,.materialPhoto:before,.galleryHero:after,.subpage .photo:before,.referenceImage img,.inspirationThumb img{transition:none!important}
+ .heroPrimary:hover,.heroSecondary:hover,.navcta:hover,.btn:hover,.textlink:hover{transform:none!important}
+}
+
+
+.projectPhotoFrame{overflow:hidden;animation:photoFade .8s var(--motion-ease) both}
+.projectPhotoFrame .projectPhoto{transition:transform 1.3s var(--motion-ease)}
+@media(hover:hover){.projectPhotoFrame:hover .projectPhoto{transform:scale(1.09)}}
+.stepCopy,.dropmenu,.faq p,.lightboxInner{animation:photoFade .55s var(--motion-ease) both}
+@keyframes photoFade{from{opacity:.25;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.projectPhotoFrame,.stepCopy,.dropmenu,.faq p,.lightboxInner{animation:none!important}.projectPhotoFrame .projectPhoto{transition:none!important;transform:none!important}}
+
+.pageEnter{animation-fill-mode:backwards}
+@keyframes imageFocus{from{scale:1}to{scale:1.045}}
+.motionIn .serviceCard .cardImage:before,.motionIn .aboutPhoto:before,.motionIn .materialPhoto:before,.motionIn .galleryHero:after,.subpage .photo:before,.projectPhotoFrame .projectPhoto{
+ scale:1.045;
+ animation:imageFocus 1.8s var(--motion-ease) both
+}
+@media(prefers-reduced-motion:reduce){
+ .motionIn .serviceCard .cardImage:before,.motionIn .aboutPhoto:before,.motionIn .materialPhoto:before,.motionIn .galleryHero:after,.subpage .photo:before,.projectPhotoFrame .projectPhoto{animation:none!important;scale:1!important}
+}
+
+/* Five-second image movement and the contact location panel. */
+@keyframes heroPhotoFive{from{transform:scale(1.015)}to{transform:scale(1.16)}}
+.heroSlide img{transform:scale(1.16);transition:none}
+.heroSlide.current img{animation:heroPhotoFive 5s linear both}
+.cinematicHero.isPaused .heroSlide.current img{animation-play-state:paused}
+.slideTracks button span{animation-duration:5s}
+@keyframes imageFocusFive{from{scale:1}to{scale:1.12}}
+.motionIn .serviceCard .cardImage:before,.motionIn .aboutPhoto:before,
+.motionIn .materialPhoto:before,.motionIn .galleryHero:after,
+.subpage .photo:before,.projectPhotoFrame .projectPhoto,
+.motionIn .referenceImage img,.motionIn .inspirationThumb img,
+.inspirationCard.motionIn img,.referenceImage.motionIn img{
+ animation:imageFocusFive 5s linear both
+}
+.contactLayout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(28px,5vw,90px);align-items:start;margin-top:36px}
+.contactLayout .formgrid{max-width:none}
+.studioMap{background:#eee9df;padding:clamp(20px,3vw,38px);border:1px solid #d7cfc1}
+.studioMap h2{font-size:clamp(34px,3.4vw,58px);margin-bottom:8px}
+.studioMap .eyebrow{margin-bottom:12px}
+.studioMap p{margin:8px 0 14px}
+.mapFrame{height:clamp(260px,27vw,420px);overflow:hidden;background:#d8d0c3;border:1px solid #c4b9a7}
+.mapFrame iframe{display:block;width:100%;height:100%;border:0}
+.studioMap .mapCaption{font-size:12px;line-height:1.6;color:#5b645e}
+@media(max-width:850px){.contactLayout{grid-template-columns:1fr}.mapFrame{height:320px}}
+@media(prefers-reduced-motion:reduce){
+ .heroSlide.current img,.motionIn .serviceCard .cardImage:before,.motionIn .aboutPhoto:before,
+ .motionIn .materialPhoto:before,.motionIn .galleryHero:after,.subpage .photo:before,
+ .projectPhotoFrame .projectPhoto,.motionIn .referenceImage img,.motionIn .inspirationThumb img,
+ .inspirationCard.motionIn img,.referenceImage.motionIn img{animation:none!important;scale:1!important;transform:none!important}
+}
+
+.referenceImage.motionIn img,.inspirationThumb.motionIn img{animation:imageFocusFive 5s linear both}
+@media(prefers-reduced-motion:reduce){.referenceImage.motionIn img,.inspirationThumb.motionIn img{animation:none!important;scale:1!important}}

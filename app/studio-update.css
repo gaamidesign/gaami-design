@@ -1,0 +1,126 @@
+@font-face{font-family:'Great Vibes';src:url('/fonts/great-vibes.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+.brandLockup{display:inline-flex;align-items:center;gap:10px}
+.brandLockup img{display:block;object-fit:contain}
+.brandSymbol{width:auto;height:49px}
+.brandWordmark{width:145px;height:auto}
+.header:not(.homeHeader) .brandLockup img{filter:brightness(0) saturate(100%) invert(22%) sepia(15%) saturate(1164%) hue-rotate(134deg) brightness(94%) contrast(88%)}
+.navPhone{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;font-weight:600;color:inherit}
+.navPhone svg{width:17px;height:17px;flex:none}
+.navPhone:hover{opacity:.75}
+.header.homeHeader .navPhone{color:var(--ivory)}
+.navwrap{gap:clamp(12px,1.4vw,24px)}
+.nav{gap:clamp(13px,1.55vw,25px)}
+footer .brandLockup{gap:14px}
+footer .brandSymbol{height:65px}
+footer .brandWordmark{width:185px}
+.footgrid a{overflow-wrap:anywhere}
+.founderFeature{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(28px,6vw,110px)}
+.founderCopy h1{font-size:clamp(56px,7vw,112px);line-height:.96}
+.founderRole{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#65756d;margin:19px 0 22px}
+.founderCopy p{max-width:620px}
+.signaturePanel{min-height:clamp(300px,31vw,510px);position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 10%,#416360,#203a3c 65%);color:#f1e2c5;border:1px solid #5e7770}
+.signatureWatermark{position:absolute;height:110%;width:auto;right:-5%;bottom:-13%;opacity:.09;transform:rotate(-9deg);pointer-events:none;z-index:-1}
+.signatureContent{display:flex;flex-direction:column;align-items:center;padding:24px}
+.signatureScript{font:400 clamp(72px,8vw,140px)/1.2 'Great Vibes','Cormorant Garamond',Georgia,serif;transform:rotate(-7deg);text-shadow:0 9px 18px #0c2226a6}
+.signatureRule{width:65%;height:1px;background:#f1e2c577;margin:13px 0}
+.signatureContent small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#f1e2c5}
+.contactSection{border-top:1px solid #d7cfc1;margin-top:clamp(55px,7vw,110px);padding-top:clamp(45px,5vw,80px)}
+.contactSection h2{font-size:clamp(45px,5.5vw,88px);margin-bottom:20px}
+.studioContact{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.studioContact a{display:flex;flex-direction:column;gap:5px;padding:13px 18px;border:1px solid #c9c2b5;min-width:170px;color:var(--ink);transition:background .3s}
+.studioContact a:hover{background:#e8e2d7}
+.studioContact span{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#65736c}
+.studioContact strong{font-size:14px;font-weight:600}
+.studioMap{padding:0;overflow:hidden;background:#eee9df;border:1px solid #d1c8ba}
+.mapHeading{display:flex;align-items:center;gap:14px;padding:20px 24px}
+.mapPin{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--ivory);flex:none}
+.mapPin svg{width:21px;height:21px}
+.mapHeading .eyebrow{margin:0 0 3px;font-size:10px;letter-spacing:.16em}
+.mapHeading h2{font-size:clamp(34px,3vw,52px);margin:0}
+.studioMap .mapFrame{height:clamp(260px,24vw,400px);border:0;border-block:1px solid #d1c8ba}
+.mapInfo{padding:18px 24px 23px}
+.mapInfo p{font-weight:600;margin:0!important}
+.mapInfo small{display:block;color:#62695f;line-height:1.5;margin-top:5px}
+.mapInfo .textlink{margin-top:14px}
+.enquiryDraft .actions{margin-top:12px}
+.methodTagline,.subpage .methodTagline{font-size:11px!important;letter-spacing:.16em;font-weight:600;color:#68746a!important;margin:0 0 25px;line-height:1.6}
+#process .stepNav button,.subpage .stepPanel h3{letter-spacing:.075em}
+@media(max-width:1150px){
+ .header .mobileToggle{display:block;order:4;margin-left:0}
+ .header .nav{display:none;position:absolute;top:84px;left:0;right:0;background:var(--paper);color:var(--ink);padding:20px 6%;align-items:stretch}
+ .header .nav.open{display:flex;flex-direction:column;gap:14px}
+ .header.homeHeader .nav{background:var(--ink);color:var(--ivory)}
+ .header .dropmenu{position:static;box-shadow:none;margin-top:8px}
+ .header .brand{margin-right:auto}
+ .header .navPhone{order:2}.header .navcta{order:3}
+}
+@media(max-width:850px){
+ .header .nav{top:70px}
+ .founderFeature{grid-template-columns:1fr;gap:28px}
+ .signaturePanel{min-height:260px}
+ .brandSymbol{height:40px}.brandWordmark{width:120px}
+}
+@media(max-width:600px){
+ .header .navcta{display:inline-flex;padding:9px 10px;font-size:11px}
+ .header .navcta span{display:none}
+ .header .navPhone span{display:none}
+ .header .navPhone{width:30px;height:36px;justify-content:center}
+ .header .mobileToggle{font-size:12px}
+ .header .brandLockup{gap:6px}.header .brandSymbol{height:33px}.header .brandWordmark{width:99px}
+ .header .navwrap{padding:0 4%;gap:7px}
+ .signaturePanel{min-height:230px}
+ .studioContact{flex-direction:column}.studioContact a{width:100%}
+ .mapHeading,.mapInfo{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.studioContact a{transition:none}}
+
+.founderPortrait{margin:0;display:flex;flex-direction:column;align-items:center;gap:20px}
+.portraitRing{width:min(100%,480px);aspect-ratio:1;border:1px solid #b9a789;border-radius:50%;padding:10px;box-shadow:0 24px 65px #203a3c25;position:relative}
+.portraitCrop{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:#d8c8b4}
+.portraitCrop img{animation:portraitFocus 5s linear both;transition:transform 1.2s var(--motion-ease)}
+@keyframes portraitFocus{from{scale:1}to{scale:1.035}}
+@media(hover:hover){.portraitCrop:hover img{transform:scale(1.045)}}
+.founderPortrait figcaption{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#596960;text-align:center}
+.founderPortrait figcaption span{padding:0 5px;color:#a48b64}
+.founderSignature{font:400 clamp(46px,5vw,78px)/1.2 'Great Vibes','Cormorant Garamond',Georgia,serif;color:#50685d;text-shadow:0 4px 9px #203a3c23;margin-top:22px;transform:rotate(-5deg);transform-origin:left center}
+.enquiryPage h1{font-size:clamp(56px,7vw,105px);line-height:1}
+.enquiryPage>.formgrid{margin-top:35px;max-width:900px}
+.contactPageMap{margin-top:clamp(55px,7vw,110px);max-width:1100px}
+.contactPageMap .mapFrame{height:clamp(330px,35vw,530px)}
+@media(max-width:850px){.founderPortrait{order:-1}.portraitRing{width:min(75vw,380px)}}
+@media(prefers-reduced-motion:reduce){.portraitCrop img{animation:none;transition:none}}
+
+.socialIconLink{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #aab5a9;border-radius:50%;color:var(--ink);margin-top:16px;transition:background .3s,color .3s,transform .4s var(--motion-ease)}
+.socialIconLink svg{width:23px;height:23px}
+.socialIconLink:hover{background:var(--ink);color:var(--ivory);transform:translateY(-3px)}
+footer .brandLockup{display:inline-flex;flex-direction:row;align-items:center;flex-wrap:nowrap}
+@media(max-width:600px){footer .brandSymbol{height:49px}footer .brandWordmark{width:145px}}
+@media(prefers-reduced-motion:reduce){.socialIconLink,.socialIconLink:hover{transition:none;transform:none}}
+
+.socialLinks,.founderSocial{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.socialLinks .socialIconLink,.founderSocial .socialIconLink{margin-top:0}
+.founderSocial span{font-size:13px;color:#52665d}
+.founderQuote{margin:22px 0;border-left:2px solid #b9a789;padding:4px 0 4px 20px;font:italic 500 clamp(22px,2.2vw,32px)/1.3 'Cormorant Garamond',Georgia,serif;color:#38534d}
+.founderFeature{align-items:start}
+.founderPortrait{position:sticky;top:110px}
+.footgrid .socialLinks a.socialIconLink{display:inline-flex;margin:0;color:var(--ivory);border-color:#f1e2c577}
+.footgrid .socialLinks a.socialIconLink:hover{background:var(--ivory);color:var(--ink)}
+@media(max-width:850px){.founderPortrait{position:static}}
+
+.galleryProgress{height:2px;background:#d3cbbd;overflow:hidden;margin:12px 0 0}
+.galleryProgress span{display:block;width:100%;height:100%;background:#526e63;transform:scaleX(0);transform-origin:left}
+.galleryProgress span.running{animation:galleryTime 5s linear both}
+@keyframes galleryTime{to{transform:scaleX(1)}}
+.galleryHero:after{animation:imageFocusFive 5s linear both}
+.testimonialGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.testimonialCard{background:#faf8f3;border:1px solid #d7cfc1;padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:170px}
+.testimonialCard blockquote{margin:0;font:italic 500 clamp(23px,2vw,32px)/1.3 'Cormorant Garamond',Georgia,serif;color:#38534d}
+.testimonialCard small{display:block;color:#68746a;margin-top:4px}
+.reviewNumber{font:32px 'Cormorant Garamond',Georgia,serif;color:#8b9a8c}
+.pendingReview p{font-size:14px;color:#68746a}
+@media(max-width:700px){.testimonialGrid{grid-template-columns:1fr}.testimonialCard{min-height:120px}}
+@media(prefers-reduced-motion:reduce){.galleryProgress span.running,.galleryHero:after{animation:none!important}}
+
+#testimonials .testimonialCard h3{font:500 clamp(26px,2.3vw,37px)/1.1 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+#testimonials .testimonialCard blockquote{font:400 15px/1.75 'Manrope',Arial,sans-serif;color:#505b54}
+#testimonials .testimonialCard strong{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#52665d;border-top:1px solid #d7cfc1;padding-top:16px}

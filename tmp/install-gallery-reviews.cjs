@@ -1,0 +1,16 @@
+const fs=require('fs');
+let p='components/StudioHome.tsx',s=fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'');
+s=s.replace("import SocialLinks from './SocialLinks';","import SocialLinks from './SocialLinks';\nimport GalleryCarousel from './GalleryCarousel';\nimport Testimonials from './Testimonials';");
+s=s.replace('const [slide,setSlide]=useState(0);','');
+s=s.replace(/const looks=\[.*?\] as const;\r?\n/,'');
+let a=s.indexOf('<section id="inspiration"'),b=s.indexOf('</section>',a);
+if(a<0||b<0)throw Error('Gallery section not found');
+s=s.slice(0,a)+'<GalleryCarousel/>'+s.slice(b+'</section>'.length);
+a=s.indexOf('<section className="section pale reveal"><div className="eyebrow"><i/> CLIENT VOICES');
+b=s.indexOf('</section>',a);
+if(a<0||b<0)throw Error('Testimonials section not found');
+s=s.slice(0,a)+'<Testimonials/>'+s.slice(b+'</section>'.length);
+fs.writeFileSync(p,s);
+p='components/FounderProfile.tsx';s=fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'');
+s=s.replace(/\s*<div className="founderSignature" aria-hidden="true">\{studio.founder\}<\/div>/,'');
+fs.writeFileSync(p,s);
