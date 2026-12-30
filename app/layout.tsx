@@ -4,6 +4,7 @@ import './globals.css';
 import './luxury.css';
 import './motion.css';
 import './studio-update.css';
+import './mobile.css';
 import BackToTop from '../components/BackToTop';
 import MotionSystem from '../components/MotionSystem';
 import { getSiteUrl } from '../lib/site';

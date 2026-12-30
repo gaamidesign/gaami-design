@@ -1,0 +1,129 @@
+/* Responsive refinements for touch screens. */
+.mobileNavCta,.mobileNavPhone,.menuGlyph{display:none}
+
+@media (max-width:1150px){
+ .header .nav{max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 14px 26px #203a3c24}
+ .header .nav.open{gap:0;padding:12px 6% 22px}
+ .header .nav>a:not(.mobileNavCta):not(.mobileNavPhone),.header .dropdown>button{display:flex;align-items:center;min-height:46px;width:100%;text-align:left;border-bottom:1px solid #aab5a94d}
+ .header .dropdown>button{justify-content:space-between}
+ .header .dropmenu a{min-height:42px;display:flex;align-items:center}
+ .header .mobileNavCta,.header .mobileNavPhone{display:none}
+ .header .mobileToggle{min-width:44px;min-height:44px;align-items:center;justify-content:center;gap:7px}
+ .header .mobileToggle{display:inline-flex}
+}
+
+@media (max-width:850px){
+ .header .nav{max-height:calc(100dvh - 70px)}
+ .section,.subpage{padding-left:6%;padding-right:6%}
+ .about,.materials{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .sectionHead>*{min-width:0}
+ .serviceGrid,.referenceGrid,.inspirationGrid,.testimonialGrid{gap:16px}
+ .founderFeature>*{min-width:0}
+ .contactPageMap .mapFrame{height:300px}
+ .formgrid input,.formgrid select,.formgrid textarea{font-size:16px;min-width:0;width:100%}
+}
+
+@media (max-width:600px){
+ html{scroll-padding-top:70px}
+ .header,.header.homeHeader{height:64px}
+ .header.homeHeader{margin-bottom:-64px}
+ .header .navwrap{padding:0 4%;gap:7px}
+ .header .nav{top:64px;max-height:calc(100dvh - 64px)}
+ .header .brandLockup{gap:5px}
+ .header .brandSymbol{height:32px}
+ .header .brandWordmark{width:88px}
+ .header .navPhone{width:40px;height:44px;flex:none}
+ .header .navcta{display:inline-flex;padding:9px 10px;min-height:44px;font-size:12px;gap:0}
+ .header .mobileToggle{order:4;padding:0;min-width:40px}
+ .menuGlyph{display:flex;flex-direction:column;gap:4px;width:20px}
+ .menuGlyph i{height:1.5px;width:20px;background:currentColor;display:block;transition:transform .25s,opacity .25s}
+ .mobileToggle[aria-expanded=true] .menuGlyph i:first-child{transform:translateY(5.5px) rotate(45deg)}
+ .mobileToggle[aria-expanded=true] .menuGlyph i:nth-child(2){opacity:0}
+ .mobileToggle[aria-expanded=true] .menuGlyph i:last-child{transform:translateY(-5.5px) rotate(-45deg)}
+ .menuLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .header .nav.open .mobileNavCta,.header .nav.open .mobileNavPhone{display:flex;align-items:center;min-height:44px}
+ .header .nav.open .mobileNavCta{margin-top:14px;padding:0 14px;background:#d9c4a2;color:#203a3c;font-weight:600}
+ .header .nav.open .mobileNavPhone{font-size:13px}
+ .cinematicHero{height:100svh;min-height:510px;max-height:800px}
+ .heroInner{left:6%;right:6%;top:47%;max-width:none;transform:translateY(-42%)}
+ .heroInner h1{font-size:clamp(48px,13vw,74px);line-height:.95;letter-spacing:-.045em}
+ .heroKicker{font-size:9px;letter-spacing:.12em;gap:8px;margin-bottom:18px}
+ .heroKicker span{width:24px}
+ .heroInner p{font-size:15px;line-height:1.55;margin:17px 0 22px;max-width:340px}
+ .heroPrimary{min-height:44px}
+ .heroVeil{background:linear-gradient(90deg,#101d1cbf,#101d1c69 65%,#101d1c35),linear-gradient(0deg,#101d1c99,transparent 35%,transparent 70%,#101d1c70)}
+ .heroSlide img{object-position:60% center!important}
+ .heroSlide.current img{animation-name:mobileHeroZoom}
+ .heroControls{left:6%;right:6%;bottom:max(16px,env(safe-area-inset-bottom));gap:8px}
+ .scrollCue,.heroCredit{display:none}
+ .slideControls{width:100%;justify-content:space-between;gap:6px}
+ .slideTracks{flex:1;justify-content:center;gap:5px}
+ .slideTracks button{width:clamp(12px,4vw,24px);height:40px}
+ .slideTracks button.current{width:clamp(22px,7vw,38px)}
+ .slideTracks button:before,.slideTracks button span{top:19px}
+ .slideArrow{width:40px;height:40px;flex:none}
+ .section,.subpage{padding:52px 6%}
+ .section h2,.subpage h2{font-size:clamp(38px,10vw,55px);line-height:1.02}
+ .section p,.subpage p{font-size:15px;line-height:1.65}
+ .eyebrow{font-size:10px;letter-spacing:.15em;margin-bottom:15px}
+ .sectionHead{gap:12px;margin-bottom:24px}
+ .about,.materials,.serviceGrid,.whyGrid,.referenceGrid,.inspirationGrid,.formgrid,.testimonialGrid{grid-template-columns:minmax(0,1fr)}
+ .about,.materials{gap:28px}
+ .aboutPhoto,.materialPhoto{min-height:0;aspect-ratio:1.18}
+ .aboutPhoto{box-shadow:6px 6px 0 #e7dfd1}
+ .serviceCard{min-height:320px}
+ .serviceCard .cardBody{padding:20px}
+ .whyGrid{margin-top:22px;gap:0}
+ .whyGrid div{padding:15px 0 20px}
+ .whyGrid h3{margin-top:6px}
+ .stepNav{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-top:18px;padding-bottom:4px}
+ .stepNav button{flex:0 0 auto;min-width:104px;padding:12px 9px;scroll-snap-align:start;font-size:12px}
+ .stepPanel{gap:14px;min-height:130px;padding:18px 14px}
+ .stepNumber{font-size:48px}
+ .stepPanel h3{font-size:24px;overflow-wrap:anywhere}
+ .galleryHero{height:auto;aspect-ratio:1.15;min-height:220px}
+ .galleryHero>div{padding:15px}
+ .thumbs{display:flex;overflow-x:auto;gap:8px;padding:3px 0 8px;scroll-snap-type:x proximity}
+ .thumbs button{flex:0 0 68px;width:68px;height:49px;scroll-snap-align:start}
+ .arrows button{width:40px;height:40px;padding:0}
+ .filters{flex-wrap:wrap;gap:6px}
+ .filters button{padding:10px 12px;min-height:40px;font-size:13px}
+ .referenceImage,.inspirationThumb{aspect-ratio:1.4}
+ .lightbox{padding:5vw}
+ .lightboxImage{height:50dvh}
+ .lightboxBar span{text-align:center;font-size:13px}
+ .founderCopy h1,.enquiryPage h1,.subpage h1{font-size:clamp(46px,12vw,68px)}
+ .portraitRing{width:min(76vw,330px);padding:7px}
+ .founderPortrait{gap:12px}
+ .founderRole{line-height:1.55;margin:13px 0 16px}
+ .founderQuote{padding-left:13px;font-size:22px}
+ .formgrid{gap:14px}
+ .wide{grid-column:1/-1}
+ .enquiryPage>.formgrid{margin-top:24px}
+ .contactPageMap{margin-top:38px}
+ .studioMap .mapFrame{height:250px}
+ .mapHeading,.mapInfo{padding:15px}
+ .footgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ footer{padding:38px 6% max(20px,env(safe-area-inset-bottom))}
+ .footbottom{gap:12px;flex-wrap:wrap}
+ .footgrid .socialLinks{gap:6px}
+ .footgrid .socialIconLink{width:37px;height:37px}
+ .backTop{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:40px;height:40px}
+}
+
+@keyframes mobileHeroZoom{from{transform:scale(1.01)}to{transform:scale(1.07)}}
+@media (max-width:360px){
+ .header .brandWordmark{width:76px}
+ .header .brandSymbol{height:29px}
+ .header .navwrap{gap:5px}
+ .header .navPhone{display:none}
+ .heroInner h1{font-size:45px}
+}
+@media (max-width:600px) and (max-height:480px) and (orientation:landscape){
+ .cinematicHero{min-height:380px;height:100svh}
+ .heroInner{top:43%}
+}
+@media (prefers-reduced-motion:reduce){
+ .menuGlyph i{transition:none}
+ .heroSlide.current img{animation:none!important;transform:none!important}
+}
